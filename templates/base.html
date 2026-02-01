@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="感情分析機能付きのプライベート日記アプリ - Emotional Notebook">
+    <meta name="keywords" content="日記,感情分析,プライベート,Emotional Notebook">
+    <title>{{if .Title}}{{.Title}} - {{end}}Emotional Notebook</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📔 Emotional Notebook</h1>
+            <nav>
+                <a href="/">カレンダー</a>
+                <a href="/diary/form">日記を書く</a>
+                <a href="/diary/list">日記一覧</a>
+                <a href="/diary/drafts">下書き</a>
+                <a href="/logout">ログアウト</a>
+            </nav>
+        </header>
+        <main>
+            {{block "content" .}}{{end}}
+        </main>
+    </div>
+    <script src="/static/js/calendar.js"></script>
+</body>
+</html>

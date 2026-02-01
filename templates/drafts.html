@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="下書き一覧 - Emotional Notebook">
+    <title>下書き一覧 - Emotional Notebook</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📔 Emotional Notebook</h1>
+            <nav>
+                <a href="/">カレンダー</a>
+                <a href="/diary/form">日記を書く</a>
+                <a href="/diary/list">日記一覧</a>
+                <a href="/diary/drafts">下書き</a>
+                <a href="/logout">ログアウト</a>
+            </nav>
+        </header>
+        
+        <div class="diary-list">
+            <h2 style="color: #f57f17; margin-bottom: 20px;">📝 下書き一覧</h2>
+            {{if .Diaries}}
+            {{range .Diaries}}
+            <div class="diary-item">
+                <h3>{{.Title}}</h3>
+                <div class="date">{{.Date.Format "2006年01月02日"}}</div>
+                <div class="content-preview">{{.Content}}</div>
+                {{if .ImagePath}}
+                <img src="/static/{{.ImagePath}}" alt="日記画像" style="max-width: 300px; margin-top: 10px; border-radius: 8px;">
+                {{end}}
+                <div class="diary-actions">
+                    <a href="/diary/edit/{{.ID}}" class="btn btn-primary">編集して公開</a>
+                    <form method="POST" action="/diary/delete" style="display: inline;" onsubmit="return confirm('本当に削除しますか？');">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit" class="btn btn-danger">削除</button>
+                    </form>
+                </div>
+            </div>
+            {{end}}
+            {{else}}
+            <p style="text-align: center; color: #999; padding: 40px;">下書きはありません。</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>

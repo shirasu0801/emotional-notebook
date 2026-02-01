@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="感情分析機能付きのプライベート日記アプリ - Emotional Notebook">
+    <title>カレンダー - Emotional Notebook</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📔 Emotional Notebook</h1>
+            <nav>
+                <a href="/">カレンダー</a>
+                <a href="/diary/form">日記を書く</a>
+                <a href="/diary/list">日記一覧</a>
+                <a href="/diary/drafts">下書き</a>
+                <a href="/logout">ログアウト</a>
+            </nav>
+        </header>
+        
+        <div class="calendar-container">
+            <h2 style="color: #f57f17; text-align: center; margin-bottom: 20px;">📅 カレンダー</h2>
+            <div id="calendar" class="calendar"></div>
+        </div>
+        
+        {{if .Diaries}}
+        <div class="diary-list">
+            <h2 style="color: #f57f17; margin-bottom: 20px;">最近の日記</h2>
+            {{range $index, $diary := .Diaries}}
+            {{if lt $index 5}}
+            <div class="diary-item">
+                <h3>{{$diary.Title}}</h3>
+                <div class="date">{{$diary.Date.Format "2006年01月02日"}}</div>
+                {{$emotionLevel := $diary.EmotionLevel}}
+                {{$emotionLabel := "ニュートラル"}}
+                {{$emotionEmoji := "😐"}}
+                {{$emotionClass := "emotion-neutral"}}
+                {{if eq $emotionLevel 5}}
+                    {{$emotionLabel = "非常にポジティブ"}}
+                    {{$emotionEmoji = "😊"}}
+                    {{$emotionClass = "emotion-very-positive"}}
+                {{else if eq $emotionLevel 4}}
+                    {{$emotionLabel = "ポジティブ"}}
+                    {{$emotionEmoji = "🙂"}}
+                    {{$emotionClass = "emotion-positive"}}
+                {{else if eq $emotionLevel 3}}
+                    {{$emotionLabel = "ニュートラル"}}
+                    {{$emotionEmoji = "😐"}}
+                    {{$emotionClass = "emotion-neutral"}}
+                {{else if eq $emotionLevel 2}}
+                    {{$emotionLabel = "ネガティブ"}}
+                    {{$emotionEmoji = "😢"}}
+                    {{$emotionClass = "emotion-negative"}}
+                {{else if eq $emotionLevel 1}}
+                    {{$emotionLabel = "非常にネガティブ"}}
+                    {{$emotionEmoji = "😭"}}
+                    {{$emotionClass = "emotion-very-negative"}}
+                {{end}}
+                <div class="emotion-score {{$emotionClass}}">
+                    {{$emotionEmoji}} {{$emotionLabel}} (レベル{{$emotionLevel}})
+                </div>
+                <div class="content-preview">{{$diary.Content}}</div>
+                {{if $diary.ImagePath}}
+                <img src="/static/{{$diary.ImagePath}}" alt="日記画像" style="max-width: 200px; margin-top: 10px;">
+                {{end}}
+                <div class="diary-actions">
+                    <a href="/diary/edit/{{$diary.ID}}" class="btn btn-secondary">編集</a>
+                </div>
+            </div>
+            {{end}}
+            {{end}}
+        </div>
+        {{end}}
+    </div>
+    
+    <script>
+        // サーバー側のデータをJavaScriptで利用可能にする
+        window.diariesByDate = {
+            {{range $date, $diary := .DiariesByDate}}
+            "{{$date}}": true,
+            {{end}}
+        };
+    </script>
+    <script src="/static/js/calendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="日記を書く - Emotional Notebook">
+    <title>{{if .Diary}}日記を編集{{else}}日記を書く{{end}} - Emotional Notebook</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📔 Emotional Notebook</h1>
+            <nav>
+                <a href="/">カレンダー</a>
+                <a href="/diary/form">日記を書く</a>
+                <a href="/diary/list">日記一覧</a>
+                <a href="/diary/drafts">下書き</a>
+                <a href="/logout">ログアウト</a>
+            </nav>
+        </header>
+        
+        <div class="form-container">
+            <h2 style="color: #f57f17; margin-bottom: 20px;">{{if .Diary}}日記を編集{{else}}日記を書く{{end}}</h2>
+            <form method="POST" action="/diary/save" enctype="multipart/form-data">
+                {{if .Diary}}
+                <input type="hidden" name="id" value="{{.Diary.ID}}">
+                {{end}}
+                
+                <div class="form-group">
+                    <label for="title">題名</label>
+                    <input type="text" id="title" name="title" value="{{if .Diary}}{{.Diary.Title}}{{end}}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">日付</label>
+                    <input type="date" id="date" name="date" value="{{if .Diary}}{{.Diary.Date.Format "2006-01-02"}}{{else}}{{.Date}}{{end}}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content">内容</label>
+                    <textarea id="content" name="content" required>{{if .Diary}}{{.Diary.Content}}{{end}}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">画像（オプション）</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                    {{if .Diary}}{{if .Diary.ImagePath}}
+                    <p>現在の画像: <img src="/static/{{.Diary.ImagePath}}" alt="現在の画像" style="max-width: 200px;"></p>
+                    {{end}}{{end}}
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="is_draft" value="true" {{if .Diary}}{{if .Diary.IsDraft}}checked{{end}}{{end}}>
+                        下書きとして保存
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="/" class="btn btn-secondary">キャンセル</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
